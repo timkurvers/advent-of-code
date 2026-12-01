@@ -1,4 +1,4 @@
-import { intersection, range, shuffle, wrap, zip } from '../../../src/utils/index.js';
+import { intersection, memoize, range, shuffle, wrap, zip } from '../../../src/utils/index.js';
 
 describe('data structure utilities', () => {
   describe('intersection()', () => {
@@ -28,6 +28,31 @@ describe('data structure utilities', () => {
 
     it('generates a range from given start index of given length', () => {
       expect(range({ start: 2, length: 2 })).toEqual([2, 3]);
+    });
+  });
+
+  describe('memoize()', () => {
+    it('memoizes results from given function based on arguments', () => {
+      let spy;
+
+      // See: https://docs.python.org/3/library/functools.html#functools.cache
+      const factorial = memoize(
+        (spy = jest.fn((n) => {
+          if (n) {
+            return n * factorial(n - 1);
+          }
+          return 1;
+        })),
+      );
+
+      expect(factorial(10)).toEqual(3628800);
+      expect(spy).toHaveBeenCalledTimes(11);
+
+      expect(factorial(5)).toEqual(120);
+      expect(spy).toHaveBeenCalledTimes(11);
+
+      expect(factorial(12)).toEqual(479001600);
+      expect(spy).toHaveBeenCalledTimes(13);
     });
   });
 

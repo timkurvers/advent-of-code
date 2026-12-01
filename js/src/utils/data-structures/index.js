@@ -8,6 +8,32 @@ export { default as GridND, GridNDPoint } from './GridND/index.js';
 export { default as PriorityQueue } from './PriorityQueue/index.js';
 export { default as Queue } from './Queue.js';
 
+// Memoization function ala Python's @functools.cache
+export const memoize = (fn) => {
+  const levels = new Map();
+
+  return (...args) => {
+    const last = args.pop();
+
+    let level = levels;
+    for (const arg of args) {
+      if (!level.has(arg)) {
+        const nested = new Map();
+        level.set(arg, nested);
+      }
+      level = level.get(arg);
+    }
+
+    if (!level.has(last)) {
+      const result = fn(...args, last);
+      level.set(last, result);
+      return result;
+    }
+
+    return level.get(last);
+  };
+};
+
 export const intersection = (first, ...arrays) =>
   first.reduce((list, entry) => {
     if (arrays.every((array) => array.includes(entry))) {
