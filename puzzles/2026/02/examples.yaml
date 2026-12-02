@@ -1,0 +1,33 @@
+part-one:
+  - input: |
+      obbvb
+    answer: 16
+  - input: |
+      roygbv
+    answer: 11
+  - input: |
+      vbgyor
+    answer: 30
+  - input: |
+      vvvvvv
+    answer: 35
+  - input: |
+      vvvvvvvvv
+    answer: 53
+
+part-two:
+  - input: |
+      rybryb
+    answer: 32
+  - input: |
+      vrvbvg
+    answer: 33
+  - input: |
+      groovyyoyo
+    answer: 55
+  - input: |
+      vvvvvv
+    answer: 35
+  - input: |
+      roygbvroygbvroygbv
+    answer: 103
