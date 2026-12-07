@@ -1,0 +1,8 @@
+part-one:
+  - input: &example1 |
+      [9] [*9] [/2] [1->9] [oct] [bksp]
+    answer: 4268
+
+part-two:
+  - input: *example1
+    answer: 35332647
